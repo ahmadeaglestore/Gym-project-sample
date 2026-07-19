@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Pulse | Forge Your Strength</title>
+  <meta name="description" content="Iron Pulse — premium strength training. Professional coaches, elite equipment, personalized programs." />
+
+  <!-- Google Fonts: Anton for the display headline, Manrope for body/UI text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- ============================================================
+     GSAP LIBRARY — paste in <head>, before your own stylesheet/scripts
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+     SCROLL PROGRESS BAR — Iron Pulse
+     Paste as the FIRST element inside <body>.
+     ============================================================ -->
+<div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="scroll-progress__fill" id="scrollProgressFill"></div>
+</div>
+
+  <!-- ============================= -->
+  <!-- BACKGROUND ATMOSPHERE LAYERS  -->
+  <!-- ============================= -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-glow bg-glow--primary"></div>
+    <div class="bg-glow bg-glow--secondary"></div>
+    <div class="bg-grid"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <!-- ============================= -->
+  <!-- STICKY NAVBAR                 -->
+  <!-- ============================= -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+
+      <a href="#home" class="navbar__logo" aria-label="Iron Pulse home">
+        <span class="navbar__logo-mark">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 15H6M24 15H28M6 9V21M24 9V21M9 12V18H21V12H9Z" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="15" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF2D2D"/>
+                <stop offset="1" stop-color="#8A0000"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="navbar__logo-text">IRON<span class="accent-text">PULSE</span></span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Primary navigation">
+        <span class="navbar__indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#programs" class="nav-link">Programs</a>
+        <a href="#trainers" class="nav-link">Trainers</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#join" class="btn btn--nav">Join Now</a>
+        <button class="navbar__burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+      <a href="#home" class="mobile-menu__link">Home</a>
+      <a href="#about" class="mobile-menu__link">About</a>
+      <a href="#programs" class="mobile-menu__link">Programs</a>
+      <a href="#trainers" class="mobile-menu__link">Trainers</a>
+      <a href="#pricing" class="mobile-menu__link">Pricing</a>
+      <a href="#contact" class="mobile-menu__link">Contact</a>
+      <a href="#join" class="btn btn--nav mobile-menu__cta">Join Now</a>
+    </nav>
+  </header>
+
+  <!-- ============================= -->
+  <!-- HERO SECTION                  -->
+  <!-- ============================= -->
+  <main>
+    <section class="hero" id="home">
+      <div class="hero__inner">
+
+        <!-- LEFT: Content -->
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="hero__eyebrow-dot"></span>
+            Premium Strength &amp; Conditioning
+          </p>
+
+          <h1 class="hero__heading">
+            <span class="hero__heading-line" style="--d:0">BUILD YOUR</span>
+            <span class="hero__heading-line hero__heading-line--accent" style="--d:1">DREAM BODY</span>
+          </h1>
+
+          <p class="hero__subheading">
+            Train with professional coaches, premium equipment, and personalized
+            workout plans to become the strongest version of yourself.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#join" class="btn btn--primary">
+              <span>Join Today</span>
+              <svg class="btn__icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#pricing" class="btn btn--ghost">View Membership</a>
+          </div>
+
+          <!-- Trust strip / stats -->
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-number">12K+</span>
+              <span class="hero__stat-label">Members Transformed</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">40+</span>
+              <span class="hero__stat-label">Elite Coaches</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">24/7</span>
+              <span class="hero__stat-label">Studio Access</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 3D-style visual -->
+        <div class="hero__visual">
+          <div class="hero__visual-glow" aria-hidden="true"></div>
+          <div class="hero__visual-ring" aria-hidden="true"></div>
+
+          <!-- Floating 3D-style dumbbell rendered in SVG -->
+          <div class="dumbbell-wrap" id="dumbbellWrap">
+            <svg class="dumbbell" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D chrome dumbbell with red weight plates">
+              <defs>
+                <!-- Chrome bar gradient -->
+                <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4a4a4f"/>
+                  <stop offset="18%" stop-color="#eef0f2"/>
+                  <stop offset="35%" stop-color="#9a9ca0"/>
+                  <stop offset="55%" stop-color="#3a3a3d"/>
+                  <stop offset="75%" stop-color="#c7c9cc"/>
+                  <stop offset="100%" stop-color="#232326"/>
+                </linearGradient>
+
+                <!-- Red plate gradient (outer big plates) -->
+                <radialGradient id="plateGradRed" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#ff5252"/>
+                  <stop offset="35%" stop-color="#e10600"/>
+                  <stop offset="75%" stop-color="#8a0000"/>
+                  <stop offset="100%" stop-color="#3d0000"/>
+                </radialGradient>
+
+                <!-- Dark plate gradient (inner plates) -->
+                <radialGradient id="plateGradDark" cx="35%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#4a4a4d"/>
+                  <stop offset="45%" stop-color="#232326"/>
+                  <stop offset="100%" stop-color="#0c0c0d"/>
+                </radialGradient>
+
+                <linearGradient id="rimHighlight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+
+                <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+                </filter>
+              </defs>
+
+              <g filter="url(#softShadow)">
+                <!-- Center bar -->
+                <rect x="150" y="146" width="220" height="28" rx="14" fill="url(#barGrad)"/>
+                <rect x="150" y="146" width="220" height="9" rx="4.5" fill="url(#rimHighlight)"/>
+
+                <!-- Bar grip texture -->
+                <g stroke="#1a1a1c" stroke-width="2" opacity="0.5">
+                  <line x1="220" y1="150" x2="220" y2="170"/>
+                  <line x1="232" y1="150" x2="232" y2="170"/>
+                  <line x1="244" y1="150" x2="244" y2="170"/>
+                  <line x1="256" y1="150" x2="256" y2="170"/>
+                  <line x1="268" y1="150" x2="268" y2="170"/>
+                  <line x1="280" y1="150" x2="280" y2="170"/>
+                  <line x1="292" y1="150" x2="292" y2="170"/>
+                </g>
+
+                <!-- LEFT weight stack -->
+                <g>
+                  <ellipse cx="120" cy="160" rx="34" ry="100" fill="url(#plateGradDark)"/>
+                  <ellipse cx="95" cy="160" rx="30" ry="88" fill="url(#plateGradRed)"/>
+                  <ellipse cx="70" cy="160" rx="24" ry="70" fill="url(#plateGradDark)"/>
+                  <ellipse cx="95" cy="130" rx="18" ry="34" fill="url(#rimHighlight)" opacity="0.5"/>
+                </g>
+
+                <!-- RIGHT weight stack (mirrored) -->
+                <g>
+                  <ellipse cx="400" cy="160" rx="34" ry="100" fill="url(#plateGradDark)"/>
+                  <ellipse cx="425" cy="160" rx="30" ry="88" fill="url(#plateGradRed)"/>
+                  <ellipse cx="450" cy="160" rx="24" ry="70" fill="url(#plateGradDark)"/>
+                  <ellipse cx="425" cy="130" rx="18" ry="34" fill="url(#rimHighlight)" opacity="0.5"/>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Floating micro badge -->
+            <div class="floating-badge floating-badge--top">
+              <span class="floating-badge__num">180<small>kg</small></span>
+              <span class="floating-badge__label">Max Load</span>
+            </div>
+            <div class="floating-badge floating-badge--bottom">
+              <span class="floating-badge__dot"></span>
+              Studio Live Now
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to explore">
+        <span class="scroll-cue__label">Explore</span>
+        <span class="scroll-cue__line"></span>
+      </a>
+    </section>
+  </main>
+<!-- ============================================================
+     ABOUT SECTION — "Who We Are"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="about" id="about" data-sr="fade-up">
+  <div class="about__inner">
+
+    <!-- ================= LEFT: Image column ================= -->
+    <div class="about__visual" data-reveal="left">
+      <div class="about__visual-glow" aria-hidden="true"></div>
+
+      <div class="about__image-frame">
+        <img
+          class="about__image"
+          src="https://images.unsplash.com/photo-1672344048213-76b6e77304bd?fm=jpg&q=80&w=900&h=1100&fit=crop&auto=format"
+          alt="Premium dark gym interior with dumbbell rack"
+          loading="lazy"
+          width="900"
+          height="1100"
+        />
+
+        <!-- Decorative corner frame accents -->
+        <span class="about__corner about__corner--tl"></span>
+        <span class="about__corner about__corner--br"></span>
+      </div>
+
+      <!-- Floating experience badge -->
+      <div class="about__badge">
+        <span class="about__badge-number">10<small>+</small></span>
+        <span class="about__badge-label">Years of<br />Excellence</span>
+      </div>
+    </div>
+
+    <!-- ================= RIGHT: Content column ================= -->
+    <div class="about__content" data-reveal="right">
+      <p class="about__eyebrow">
+        <span class="about__eyebrow-dot"></span>
+        Who We Are
+      </p>
+
+      <h2 class="about__heading">
+        A STUDIO BUILT FOR <span class="accent-text">SERIOUS RESULTS</span>
+      </h2>
+
+      <p class="about__text">
+        Iron Pulse is a premium strength &amp; conditioning studio built for people who
+        take their training seriously. Every space is designed around performance —
+        from our industrial-grade equipment to our coaching methodology — so members
+        train smarter, recover better, and progress with purpose. We combine elite
+        facilities with a culture of discipline to help you build a body and a mindset
+        that carry into every part of life.
+      </p>
+
+      <!-- ============= Feature cards grid ============= -->
+      <div class="about__features">
+
+        <div class="feature-card" data-reveal="up" style="--delay:0">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="9" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M6 27c0-5.5 4.5-9.5 10-9.5s10 4 10 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Professional Trainers</h3>
+          <p class="feature-card__text">Certified coaches who design programs around your goals and push you past plateaus.</p>
+        </div>
+
+        <div class="feature-card" data-reveal="up" style="--delay:1">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 16H8M24 16H28M8 10V22M24 10V22M11 13V19H21V13H11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Modern Equipment</h3>
+          <p class="feature-card__text">Industrial-grade machines and free weights, maintained to elite performance standards.</p>
+        </div>
+
+        <div class="feature-card" data-reveal="up" style="--delay:2">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 5C10 8 8 12 8 17a8 8 0 0016 0c0-2-.7-3.6-1.8-5 .2 1.6-.5 2.6-1.5 3.2C21.2 11 19 8.5 16 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Nutrition Guidance</h3>
+          <p class="feature-card__text">Personalized meal strategies that fuel performance and accelerate recovery.</p>
+        </div>
+
+        <div class="feature-card" data-reveal="up" style="--delay:3">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 4L18.5 12H27L20.5 17L23 25L16 20L9 25L11.5 17L5 12H13.5L16 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="feature-card__title">Personal Training</h3>
+          <p class="feature-card__text">One-on-one sessions tailored to your body, schedule, and long-term ambitions.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRAMS SECTION — "Our Programs"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="programs" id="programs">
+  <div class="programs__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="programs__header" data-reveal="up" style="--delay:0">
+      <p class="programs__eyebrow">
+        <span class="programs__eyebrow-dot"></span>
+        Training Programs
+      </p>
+      <h2 class="programs__heading">OUR <span class="accent-text">PROGRAMS</span></h2>
+      <p class="programs__subheading">Choose the perfect training program for your fitness goals.</p>
+    </div>
+
+    <!-- ================= Program cards grid ================= -->
+    <div class="programs__grid">
+
+      <!-- 1. Strength Training -->
+      <article class="program-card" data-reveal="up" style="--delay:1">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16H7M25 16H28M7 10V22M25 10V22M10 13V19H22V13H10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">Strength Training</h3>
+        <p class="program-card__text">Build raw power with progressive overload programming and expert barbell technique coaching.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 2. Cardio Fitness -->
+      <article class="program-card" data-reveal="up" style="--delay:2">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 17H9L12 10L17 23L20 17H28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">Cardio Fitness</h3>
+        <p class="program-card__text">High-energy conditioning sessions that boost endurance, torch calories, and strengthen your heart.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 3. Weight Loss -->
+      <article class="program-card" data-reveal="up" style="--delay:3">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 5C10 8 8 12 8 17a8 8 0 0016 0c0-2-.7-3.6-1.8-5 .2 1.6-.5 2.6-1.5 3.2C21.2 11 19 8.5 16 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">Weight Loss</h3>
+        <p class="program-card__text">Structured fat-loss plans combining smart training and nutrition to reshape your body.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 4. CrossFit -->
+      <article class="program-card" data-reveal="up" style="--delay:4">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 6V26M24 6V26M4 10H12M4 22H12M20 10H28M20 22H28M12 16H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">CrossFit</h3>
+        <p class="program-card__text">Varied, high-intensity functional workouts built to push your limits every single session.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 5. Bodybuilding -->
+      <article class="program-card" data-reveal="up" style="--delay:5">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12c0-2.5 1.5-4.5 3-5.5M23 12c0-2.5-1.5-4.5-3-5.5M8 13c-2 1-3 3-3 5.5 0 5 4.5 9 11 9s11-4 11-9c0-2.5-1-4.5-3-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="15" r="3.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">Bodybuilding</h3>
+        <p class="program-card__text">Hypertrophy-focused training and physique coaching for serious size and symmetry gains.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 6. Personal Training -->
+      <article class="program-card" data-reveal="up" style="--delay:6">
+        <div class="program-card__glow" aria-hidden="true"></div>
+        <div class="program-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="9" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 27c0-5.5 4.5-9.5 10-9.5s10 4 10 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M23 15l1.5 1.5L28 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="program-card__title">Personal Training</h3>
+        <p class="program-card__text">One-on-one coaching fully tailored to your body, schedule, and long-term goals.</p>
+        <a href="#contact" class="program-card__btn">
+          <span>Learn More</span>
+          <svg class="program-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRAINERS SECTION — "Meet Our Expert Trainers"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="trainers" id="trainers">
+  <div class="trainers__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="trainers__header" data-reveal="up" style="--delay:0">
+      <p class="trainers__eyebrow">
+        <span class="trainers__eyebrow-dot"></span>
+        The Coaching Staff
+      </p>
+      <h2 class="trainers__heading">MEET OUR <span class="accent-text">EXPERT TRAINERS</span></h2>
+      <p class="trainers__subheading">Our certified fitness professionals are here to help you achieve your goals.</p>
+    </div>
+
+    <!-- ================= Trainer cards grid ================= -->
+    <div class="trainers__grid">
+
+      <!-- 1. Strength Coach -->
+      <article class="trainer-card" data-reveal="up" style="--delay:1">
+        <div class="trainer-card__glow" aria-hidden="true"></div>
+
+        <div class="trainer-card__media">
+          <img
+            src="https://images.unsplash.com/photo-1754475118668-64ac3f3b2559?fm=jpg&q=80&w=700&h=820&fit=crop&auto=format"
+            alt="Marcus Reyes, Strength Coach"
+            loading="lazy"
+            width="700"
+            height="820"
+          />
+          <span class="trainer-card__tag">Strength Coach</span>
+        </div>
+
+        <div class="trainer-card__body">
+          <h3 class="trainer-card__name">Marcus Reyes</h3>
+          <p class="trainer-card__role">Strength Coach</p>
+          <p class="trainer-card__text">Specializes in progressive overload and barbell technique to build serious raw power.</p>
+
+          <div class="trainer-card__footer">
+            <div class="trainer-card__socials">
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2V5.5h-2c-2 0-3.4 1.4-3.4 3.4V11H8v3h2.6v6h3V14H16l.5-3h-2.9V9.2c0-.5.3-.7.8-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V17M8 7.5V7.6M12.5 17v-4c0-1.4 1-2.2 2.2-2.2 1.3 0 1.8.9 1.8 2.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <a href="#contact" class="trainer-card__btn">Book a Session</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Personal Trainer -->
+      <article class="trainer-card" data-reveal="up" style="--delay:2">
+        <div class="trainer-card__glow" aria-hidden="true"></div>
+
+        <div class="trainer-card__media">
+          <img
+            src="https://images.unsplash.com/photo-1754475172820-6053bbed3b25?fm=jpg&q=80&w=700&h=820&fit=crop&auto=format"
+            alt="Diego Fontaine, Personal Trainer"
+            loading="lazy"
+            width="700"
+            height="820"
+          />
+          <span class="trainer-card__tag">Personal Trainer</span>
+        </div>
+
+        <div class="trainer-card__body">
+          <h3 class="trainer-card__name">Diego Fontaine</h3>
+          <p class="trainer-card__role">Personal Trainer</p>
+          <p class="trainer-card__text">One-on-one programming built entirely around your body, schedule, and long-term goals.</p>
+
+          <div class="trainer-card__footer">
+            <div class="trainer-card__socials">
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2V5.5h-2c-2 0-3.4 1.4-3.4 3.4V11H8v3h2.6v6h3V14H16l.5-3h-2.9V9.2c0-.5.3-.7.8-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V17M8 7.5V7.6M12.5 17v-4c0-1.4 1-2.2 2.2-2.2 1.3 0 1.8.9 1.8 2.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <a href="#contact" class="trainer-card__btn">Book a Session</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Nutrition Coach -->
+      <article class="trainer-card" data-reveal="up" style="--delay:3">
+        <div class="trainer-card__glow" aria-hidden="true"></div>
+
+        <div class="trainer-card__media">
+          <img
+            src="https://images.unsplash.com/photo-1605822218374-7222c044e434?fm=jpg&q=80&w=700&h=820&fit=crop&auto=format"
+            alt="Elena Cross, Nutrition Coach"
+            loading="lazy"
+            width="700"
+            height="820"
+          />
+          <span class="trainer-card__tag">Nutrition Coach</span>
+        </div>
+
+        <div class="trainer-card__body">
+          <h3 class="trainer-card__name">Elena Cross</h3>
+          <p class="trainer-card__role">Nutrition Coach</p>
+          <p class="trainer-card__text">Designs personalized meal strategies that fuel performance and speed up recovery.</p>
+
+          <div class="trainer-card__footer">
+            <div class="trainer-card__socials">
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2V5.5h-2c-2 0-3.4 1.4-3.4 3.4V11H8v3h2.6v6h3V14H16l.5-3h-2.9V9.2c0-.5.3-.7.8-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V17M8 7.5V7.6M12.5 17v-4c0-1.4 1-2.2 2.2-2.2 1.3 0 1.8.9 1.8 2.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <a href="#contact" class="trainer-card__btn">Book a Session</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. CrossFit Coach -->
+      <article class="trainer-card" data-reveal="up" style="--delay:4">
+        <div class="trainer-card__glow" aria-hidden="true"></div>
+
+        <div class="trainer-card__media">
+          <img
+            src="https://images.unsplash.com/photo-1754475205146-23ca0cd6e73f?fm=jpg&q=80&w=700&h=820&fit=crop&auto=format"
+            alt="Jordan Blake, CrossFit Coach"
+            loading="lazy"
+            width="700"
+            height="820"
+          />
+          <span class="trainer-card__tag">CrossFit Coach</span>
+        </div>
+
+        <div class="trainer-card__body">
+          <h3 class="trainer-card__name">Jordan Blake</h3>
+          <p class="trainer-card__role">CrossFit Coach</p>
+          <p class="trainer-card__text">Leads varied, high-intensity functional sessions that push your limits every time.</p>
+
+          <div class="trainer-card__footer">
+            <div class="trainer-card__socials">
+              <a href="#" class="social-icon" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2V5.5h-2c-2 0-3.4 1.4-3.4 3.4V11H8v3h2.6v6h3V14H16l.5-3h-2.9V9.2c0-.5.3-.7.8-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V17M8 7.5V7.6M12.5 17v-4c0-1.4 1-2.2 2.2-2.2 1.3 0 1.8.9 1.8 2.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <a href="#contact" class="trainer-card__btn">Book a Session</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRICING SECTION — "Choose Your Membership"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="pricing" id="pricing">
+  <div class="pricing__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="pricing__header" data-reveal="up" style="--delay:0">
+      <p class="pricing__eyebrow">
+        <span class="pricing__eyebrow-dot"></span>
+        Membership Plans
+      </p>
+      <h2 class="pricing__heading">CHOOSE YOUR <span class="accent-text">MEMBERSHIP</span></h2>
+      <p class="pricing__subheading">Flexible membership plans designed for every fitness journey.</p>
+    </div>
+
+    <!-- ================= Pricing cards grid ================= -->
+    <div class="pricing__grid">
+
+      <!-- 1. Basic Plan -->
+      <article class="pricing-card" data-reveal="up" style="--delay:1">
+        <div class="pricing-card__glow" aria-hidden="true"></div>
+
+        <div class="pricing-card__header">
+          <h3 class="pricing-card__name">Basic Plan</h3>
+          <p class="pricing-card__tagline">For those just getting started</p>
+        </div>
+
+        <div class="pricing-card__price">
+          <span class="pricing-card__currency">$</span>
+          <span class="pricing-card__amount">29</span>
+          <span class="pricing-card__period">/month</span>
+        </div>
+
+        <ul class="pricing-card__features">
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Gym Access</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Locker Room</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Free Wi-Fi</li>
+        </ul>
+
+        <a href="#join" class="pricing-card__btn">
+          <span>Join Now</span>
+          <svg class="pricing-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 2. Pro Plan (Featured) -->
+      <article class="pricing-card pricing-card--featured" data-reveal="up" style="--delay:2">
+        <span class="pricing-card__badge">Most Popular</span>
+        <div class="pricing-card__glow pricing-card__glow--featured" aria-hidden="true"></div>
+
+        <div class="pricing-card__header">
+          <h3 class="pricing-card__name">Pro Plan</h3>
+          <p class="pricing-card__tagline">Our most complete training package</p>
+        </div>
+
+        <div class="pricing-card__price">
+          <span class="pricing-card__currency">$</span>
+          <span class="pricing-card__amount">59</span>
+          <span class="pricing-card__period">/month</span>
+        </div>
+
+        <ul class="pricing-card__features">
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Basic</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Group Classes</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Nutrition Guide</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Personal Trainer Support</li>
+        </ul>
+
+        <a href="#join" class="pricing-card__btn pricing-card__btn--solid">
+          <span>Join Now</span>
+          <svg class="pricing-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- 3. Elite Plan -->
+      <article class="pricing-card" data-reveal="up" style="--delay:3">
+        <div class="pricing-card__glow" aria-hidden="true"></div>
+
+        <div class="pricing-card__header">
+          <h3 class="pricing-card__name">Elite Plan</h3>
+          <p class="pricing-card__tagline">Maximum access, maximum results</p>
+        </div>
+
+        <div class="pricing-card__price">
+          <span class="pricing-card__currency">$</span>
+          <span class="pricing-card__amount">99</span>
+          <span class="pricing-card__period">/month</span>
+        </div>
+
+        <ul class="pricing-card__features">
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Pro</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited Classes</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>VIP Support</li>
+          <li><svg class="feature-check" viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Recovery Zone Access</li>
+        </ul>
+
+        <a href="#join" class="pricing-card__btn">
+          <span>Join Now</span>
+          <svg class="pricing-card__btn-icon" width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ============================================================
+     TESTIMONIALS SECTION — "What Our Members Say"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="testimonials" id="testimonials"  data-sr="fade-slide">
+  <div class="testimonials__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="testimonials__header" data-reveal="up" style="--delay:0">
+      <p class="testimonials__eyebrow">
+        <span class="testimonials__eyebrow-dot"></span>
+        Member Stories
+      </p>
+      <h2 class="testimonials__heading">WHAT OUR <span class="accent-text">MEMBERS SAY</span></h2>
+      <p class="testimonials__subheading">Real stories from people who transformed their lives with Iron Pulse.</p>
+    </div>
+
+    <!-- ================= Testimonial cards grid ================= -->
+    <div class="testimonials__grid">
+
+      <!-- 1. Student -->
+      <article class="testimonial-card" data-reveal="up" style="--delay:1">
+        <div class="testimonial-card__glow" aria-hidden="true"></div>
+
+        <div class="testimonial-card__top">
+          <div class="testimonial-card__avatar">
+            <img
+              src="https://images.unsplash.com/photo-1610012525054-b6ab57df6105?fm=jpg&q=80&w=200&h=200&fit=crop&auto=format"
+              alt="Sofia Marin"
+              loading="lazy"
+              width="72"
+              height="72"
+            />
+          </div>
+          <div class="testimonial-card__id">
+            <h3 class="testimonial-card__name">Sofia Marin</h3>
+            <p class="testimonial-card__role">Student</p>
+          </div>
+          <span class="testimonial-card__badge">-12kg</span>
+        </div>
+
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+        </div>
+
+        <p class="testimonial-card__quote">
+          Between classes and exams, Iron Pulse became my reset button. The coaches
+          built a program around my schedule, not the other way around — I'm stronger
+          and way more focused now.
+        </p>
+
+        <svg class="testimonial-card__mark" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+          <path d="M0 32V19.6C0 8.4 6.9 1.4 17.4 0l2 4.9C11.9 6.6 8.6 10.4 8.2 16h9.6v16H0Zm22.6 0V19.6C22.6 8.4 29.5 1.4 40 0l2 4.9c-7.5 1.7-10.8 5.5-11.2 11.1h9.6v16H22.6Z" fill="currentColor"/>
+        </svg>
+      </article>
+
+      <!-- 2. Entrepreneur -->
+      <article class="testimonial-card" data-reveal="up" style="--delay:2">
+        <div class="testimonial-card__glow" aria-hidden="true"></div>
+
+        <div class="testimonial-card__top">
+          <div class="testimonial-card__avatar">
+            <img
+              src="https://images.unsplash.com/photo-1758518729286-e8d94cc231f5?fm=jpg&q=80&w=200&h=200&fit=crop&auto=format"
+              alt="David Kessler"
+              loading="lazy"
+              width="72"
+              height="72"
+            />
+          </div>
+          <div class="testimonial-card__id">
+            <h3 class="testimonial-card__name">David Kessler</h3>
+            <p class="testimonial-card__role">Entrepreneur</p>
+          </div>
+          <span class="testimonial-card__badge">-18kg</span>
+        </div>
+
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+        </div>
+
+        <p class="testimonial-card__quote">
+          I run a company and barely had time to think about fitness, let alone train.
+          The Pro plan's personal trainer support changed that completely — structured,
+          efficient, and it actually fits my calendar.
+        </p>
+
+        <svg class="testimonial-card__mark" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+          <path d="M0 32V19.6C0 8.4 6.9 1.4 17.4 0l2 4.9C11.9 6.6 8.6 10.4 8.2 16h9.6v16H0Zm22.6 0V19.6C22.6 8.4 29.5 1.4 40 0l2 4.9c-7.5 1.7-10.8 5.5-11.2 11.1h9.6v16H22.6Z" fill="currentColor"/>
+        </svg>
+      </article>
+
+      <!-- 3. Athlete -->
+      <article class="testimonial-card" data-reveal="up" style="--delay:3">
+        <div class="testimonial-card__glow" aria-hidden="true"></div>
+
+        <div class="testimonial-card__top">
+          <div class="testimonial-card__avatar">
+            <img
+              src="https://images.unsplash.com/photo-1504364269860-8be73aabdff2?fm=jpg&q=80&w=200&h=200&fit=crop&auto=format"
+              alt="Marcus Idun"
+              loading="lazy"
+              width="72"
+              height="72"
+            />
+          </div>
+          <div class="testimonial-card__id">
+            <h3 class="testimonial-card__name">Marcus Idun</h3>
+            <p class="testimonial-card__role">Athlete</p>
+          </div>
+          <span class="testimonial-card__badge">+9kg Muscle</span>
+        </div>
+
+        <div class="testimonial-card__stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8l-5.4 2.9 1.2-5.9L1.4 7.7l6-.7L10 1.5Z"/></svg>
+        </div>
+
+        <p class="testimonial-card__quote">
+          As a competitive athlete I needed coaching that actually understood
+          performance training. The strength staff at Iron Pulse rebuilt my
+          program from the ground up and my numbers have never been better.
+        </p>
+
+        <svg class="testimonial-card__mark" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+          <path d="M0 32V19.6C0 8.4 6.9 1.4 17.4 0l2 4.9C11.9 6.6 8.6 10.4 8.2 16h9.6v16H0Zm22.6 0V19.6C22.6 8.4 29.5 1.4 40 0l2 4.9c-7.5 1.7-10.8 5.5-11.2 11.1h9.6v16H22.6Z" fill="currentColor"/>
+        </svg>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ============================================================
+     STATISTICS SECTION — "Our Success in Numbers"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="stats" id="stats"  data-sr="slide-up">
+  <div class="stats__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="stats__header" data-reveal="up" style="--delay:0">
+      <p class="stats__eyebrow">
+        <span class="stats__eyebrow-dot"></span>
+        By The Numbers
+      </p>
+      <h2 class="stats__heading">OUR SUCCESS IN <span class="accent-text">NUMBERS</span></h2>
+      <p class="stats__subheading">Trusted by thousands of fitness enthusiasts worldwide.</p>
+    </div>
+
+    <!-- ================= Stat cards grid ================= -->
+    <div class="stats__grid">
+
+      <!-- 1. Active Members -->
+      <article class="stat-card" data-reveal="up" style="--delay:1">
+        <div class="stat-card__glow" aria-hidden="true"></div>
+        <div class="stat-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="10" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M4 26c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="22" cy="9" r="3.2" stroke="currentColor" stroke-width="1.6" opacity="0.6"/>
+            <path d="M20.5 15.5c3.4.4 6 3.4 6 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="stat-card__number">
+          <span class="stat-card__count" data-target="15000" data-suffix="+">0</span>
+        </div>
+        <h3 class="stat-card__title">Active Members</h3>
+        <p class="stat-card__text">A thriving community training and progressing together every day.</p>
+      </article>
+
+      <!-- 2. Certified Trainers -->
+      <article class="stat-card" data-reveal="up" style="--delay:2">
+        <div class="stat-card__glow" aria-hidden="true"></div>
+        <div class="stat-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="9" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 27c0-5.5 4.5-9.5 10-9.5s10 4 10 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M23 15l1.5 1.5L28 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="stat-card__number">
+          <span class="stat-card__count" data-target="50" data-suffix="+">0</span>
+        </div>
+        <h3 class="stat-card__title">Certified Trainers</h3>
+        <p class="stat-card__text">Elite coaches trained and certified to guide every stage of your journey.</p>
+      </article>
+
+      <!-- 3. Years of Experience -->
+      <article class="stat-card" data-reveal="up" style="--delay:3">
+        <div class="stat-card__glow" aria-hidden="true"></div>
+        <div class="stat-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 9V16L20.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="stat-card__number">
+          <span class="stat-card__count" data-target="12" data-suffix="+">0</span>
+        </div>
+        <h3 class="stat-card__title">Years of Experience</h3>
+        <p class="stat-card__text">Over a decade of refining programs, coaching methods, and real results.</p>
+      </article>
+
+      <!-- 4. Awards -->
+      <article class="stat-card" data-reveal="up" style="--delay:4">
+        <div class="stat-card__glow" aria-hidden="true"></div>
+        <div class="stat-card__icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4L18.5 12H27L20.5 17L23 25L16 20L9 25L11.5 17L5 12H13.5L16 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="stat-card__number">
+          <span class="stat-card__count" data-target="25" data-suffix="+">0</span>
+        </div>
+        <h3 class="stat-card__title">Awards Won</h3>
+        <p class="stat-card__text">Recognized nationally and internationally for excellence in fitness training.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- ============================================================
+     BMI CALCULATOR SECTION — "BMI Calculator"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="bmi" id="bmi-calculator"  data-sr="fade">
+  <div class="bmi__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="bmi__header" data-reveal="up" style="--delay:0">
+      <p class="bmi__eyebrow">
+        <span class="bmi__eyebrow-dot"></span>
+        Health Tools
+      </p>
+      <h2 class="bmi__heading">BMI <span class="accent-text">CALCULATOR</span></h2>
+      <p class="bmi__subheading">Check your Body Mass Index instantly.</p>
+    </div>
+
+    <!-- ================= Calculator card ================= -->
+    <div class="bmi__card" data-reveal="up" style="--delay:1">
+      <div class="bmi__card-glow" aria-hidden="true"></div>
+
+      <form class="bmi__form" id="bmiForm" novalidate>
+
+        <div class="bmi__field">
+          <label class="bmi__label" for="bmiHeight">Height <span>(cm)</span></label>
+          <div class="bmi__input-wrap">
+            <svg class="bmi__input-icon" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M6 5h8M6 15h8M7 8h6M7 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input
+              type="number"
+              id="bmiHeight"
+              class="bmi__input"
+              placeholder="e.g. 175"
+              min="50"
+              max="260"
+              step="0.1"
+              inputmode="decimal"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="bmi__field">
+          <label class="bmi__label" for="bmiWeight">Weight <span>(kg)</span></label>
+          <div class="bmi__input-wrap">
+            <svg class="bmi__input-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input
+              type="number"
+              id="bmiWeight"
+              class="bmi__input"
+              placeholder="e.g. 70"
+              min="20"
+              max="300"
+              step="0.1"
+              inputmode="decimal"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="bmi__actions">
+          <button type="submit" class="bmi__btn bmi__btn--calc">
+            <span>Calculate BMI</span>
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="bmi__btn bmi__btn--reset" id="bmiReset">Reset</button>
+        </div>
+
+        <p class="bmi__error" id="bmiError" role="alert"></p>
+      </form>
+
+      <!-- ================= Result card (hidden until calculated) ================= -->
+      <div class="bmi__result" id="bmiResult">
+        <div class="bmi__result-top">
+          <span class="bmi__result-label">Your BMI</span>
+          <span class="bmi__result-value" id="bmiValue">0.0</span>
+        </div>
+
+        <div class="bmi__result-category" id="bmiCategory">—</div>
+
+        <div class="bmi__scale">
+          <div class="bmi__scale-track">
+            <span class="bmi__scale-segment bmi__scale-segment--under"></span>
+            <span class="bmi__scale-segment bmi__scale-segment--normal"></span>
+            <span class="bmi__scale-segment bmi__scale-segment--over"></span>
+            <span class="bmi__scale-segment bmi__scale-segment--obese"></span>
+            <span class="bmi__scale-marker" id="bmiMarker"></span>
+          </div>
+          <div class="bmi__scale-labels">
+            <span>Underweight</span>
+            <span>Normal</span>
+            <span>Overweight</span>
+            <span>Obese</span>
+          </div>
+        </div>
+
+        <p class="bmi__result-note" id="bmiNote"></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ============================================================
+     CONTACT SECTION — "Get In Touch"
+     Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<section class="contact" id="contact"  data-sr="slide-left">
+  <div class="contact__inner">
+
+    <!-- ================= Section heading ================= -->
+    <div class="contact__header" data-reveal="up" style="--delay:0">
+      <p class="contact__eyebrow">
+        <span class="contact__eyebrow-dot"></span>
+        Contact Us
+      </p>
+      <h2 class="contact__heading">GET IN <span class="accent-text">TOUCH</span></h2>
+      <p class="contact__subheading">Have questions about memberships or training? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact__grid">
+
+      <!-- ================= LEFT: Contact information ================= -->
+      <div class="contact__info" data-reveal="left">
+
+        <div class="info-card">
+          <div class="info-card__glow" aria-hidden="true"></div>
+
+          <div class="info-item">
+            <div class="info-item__icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2 2c-8 0-14-6-14-14a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="info-item__text">
+              <span class="info-item__label">Phone</span>
+              <a href="tel:+923239911255" class="info-item__value">+92 323 9911255</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item__icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="info-item__text">
+              <span class="info-item__label">Email</span>
+              <a href="mailto:ahmadwebdeveloper4@gmail.com" class="info-item__value">ahmadwebdeveloper4@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item__icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            </div>
+            <div class="info-item__text">
+              <span class="info-item__label">Address</span>
+              <span class="info-item__value">Iron Pulse Fitness Center<br />Main Boulevard, Lahore, Pakistan</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item__icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="info-item__text">
+              <span class="info-item__label">Opening Hours</span>
+              <span class="info-item__value">Monday – Saturday: 6:00 AM – 11:00 PM<br />Sunday: 8:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= RIGHT: Contact form ================= -->
+      <div class="contact__form-wrap" data-reveal="right">
+        <div class="form-card">
+          <div class="form-card__glow" aria-hidden="true"></div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="cfName">Full Name <span>*</span></label>
+                <input type="text" id="cfName" name="name" class="contact-form__input" placeholder="John Carter" required />
+                <span class="contact-form__error" data-error-for="cfName"></span>
+              </div>
+
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="cfEmail">Email Address <span>*</span></label>
+                <input type="email" id="cfEmail" name="email" class="contact-form__input" placeholder="you@example.com" required />
+                <span class="contact-form__error" data-error-for="cfEmail"></span>
+              </div>
+            </div>
+
+            <div class="contact-form__row">
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="cfPhone">Phone Number <span>*</span></label>
+                <input type="tel" id="cfPhone" name="phone" class="contact-form__input" placeholder="+92 300 1234567" required />
+                <span class="contact-form__error" data-error-for="cfPhone"></span>
+              </div>
+
+              <div class="contact-form__field">
+                <label class="contact-form__label" for="cfSubject">Subject <span>*</span></label>
+                <input type="text" id="cfSubject" name="subject" class="contact-form__input" placeholder="Membership inquiry" required />
+                <span class="contact-form__error" data-error-for="cfSubject"></span>
+              </div>
+            </div>
+
+            <div class="contact-form__field contact-form__field--full">
+              <label class="contact-form__label" for="cfMessage">Message <span>*</span></label>
+              <textarea id="cfMessage" name="message" class="contact-form__input contact-form__textarea" placeholder="Tell us what you're looking for..." rows="5" required></textarea>
+              <span class="contact-form__error" data-error-for="cfMessage"></span>
+            </div>
+
+            <button type="submit" class="contact-form__btn">
+              <span>Send Message</span>
+              <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M4 9H14M14 9L9.5 4.5M14 9L9.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <!-- Status message region (success / error), toggled via JS -->
+            <div class="contact-form__status" id="formStatus" role="status" aria-live="polite"></div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ============================================================
+     FOOTER — Iron Pulse | Premium Gym Website
+     ============================================================ -->
+<footer class="footer"  data-sr="fade">
+  <div class="footer__glow" aria-hidden="true"></div>
+
+  <div class="footer__inner">
+
+    <!-- ================= Main footer columns ================= -->
+    <div class="footer__grid">
+
+      <!-- Column 1: Brand -->
+      <div class="footer__col footer__col--brand" data-reveal="up" style="--delay:0">
+        <a href="#home" class="footer__logo">
+          <span class="footer__logo-mark">
+            <svg width="28" height="28" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 15H6M24 15H28M6 9V21M24 9V21M9 12V18H21V12H9Z" stroke="url(#footerLogoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="2" y1="15" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FF2D2D"/>
+                  <stop offset="1" stop-color="#8A0000"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="footer__logo-text">IRON<span class="accent-text">PULSE</span></span>
+        </a>
+
+        <p class="footer__desc">
+          Iron Pulse is dedicated to helping you build strength, confidence, and a
+          healthier lifestyle through world-class fitness programs.
+        </p>
+
+        <!-- Social icons -->
+        <div class="footer__socials">
+          <a href="#" class="footer-social" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M14 8.5h2V5.5h-2c-2 0-3.4 1.4-3.4 3.4V11H8v3h2.6v6h3V14H16l.5-3h-2.9V9.2c0-.5.3-.7.8-.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#" class="footer-social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="footer-social" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="19" height="12" rx="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4.3-2.5-4.3-2.5Z" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="footer-social" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V17M8 7.5V7.6M12.5 17v-4c0-1.4 1-2.2 2.2-2.2 1.3 0 1.8.9 1.8 2.2V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer__col" data-reveal="up" style="--delay:1">
+        <h3 class="footer__col-title">Quick Links</h3>
+        <ul class="footer__links">
+          <li><a href="#home" class="footer__link">Home</a></li>
+          <li><a href="#about" class="footer__link">About</a></li>
+          <li><a href="#programs" class="footer__link">Programs</a></li>
+          <li><a href="#trainers" class="footer__link">Trainers</a></li>
+          <li><a href="#pricing" class="footer__link">Pricing</a></li>
+          <li><a href="#contact" class="footer__link">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Programs -->
+      <div class="footer__col" data-reveal="up" style="--delay:2">
+        <h3 class="footer__col-title">Programs</h3>
+        <ul class="footer__links">
+          <li><a href="#programs" class="footer__link">Strength Training</a></li>
+          <li><a href="#programs" class="footer__link">Cardio Fitness</a></li>
+          <li><a href="#programs" class="footer__link">CrossFit</a></li>
+          <li><a href="#programs" class="footer__link">Bodybuilding</a></li>
+          <li><a href="#programs" class="footer__link">Personal Training</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Information -->
+      <div class="footer__col" data-reveal="up" style="--delay:3">
+        <h3 class="footer__col-title">Contact Information</h3>
+        <ul class="footer__contact-list">
+          <li class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2 2c-8 0-14-6-14-14a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <a href="tel:+923239911255">+92 323 9911255</a>
+          </li>
+          <li class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="mailto:ahmadwebdeveloper4@gmail.com">ahmadwebdeveloper4@gmail.com</a>
+          </li>
+          <li class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>Main Boulevard, Lahore, Pakistan</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ================= Bottom bar ================= -->
+    <div class="footer__bottom" data-reveal="up" style="--delay:4">
+      <p class="footer__copyright">© 2026 Iron Pulse. All Rights Reserved.</p>
+      <p class="footer__credit">Designed &amp; Developed by <span>Ahmad Web Developer</span>.</p>
+    </div>
+
+  </div>
+
+  <!-- Back-to-top button, revealed via JS on scroll -->
+  <button class="footer__to-top" id="toTopBtn" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 15V5M10 5L5 10M10 5l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</footer>
+
+
+<!-- ============================================================
+     PREMIUM LOADING SCREEN — Iron Pulse
+     Paste as the FIRST element inside <body>, before the navbar.
+     ============================================================ -->
+<div class="loader" id="ironPulseLoader">
+  <div class="loader__glow" aria-hidden="true"></div>
+  <div class="loader__particles" aria-hidden="true"></div>
+
+  <div class="loader__content">
+
+    <!-- Logo -->
+    <div class="loader__logo">
+      <span class="loader__logo-mark">
+        <svg width="26" height="26" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 15H6M24 15H28M6 9V21M24 9V21M9 12V18H21V12H9Z" stroke="url(#loaderLogoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="loaderLogoGrad" x1="2" y1="15" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FF2D2D"/>
+              <stop offset="1" stop-color="#8A0000"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="loader__logo-text">IRON<span class="loader__accent">PULSE</span></span>
+    </div>
+
+    <!-- Rotating 3D-style dumbbell loader -->
+    <div class="loader__dumbbell-wrap">
+      <div class="loader__ring"></div>
+      <svg class="loader__dumbbell" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="loaderBarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a4a4f"/>
+            <stop offset="25%" stop-color="#eef0f2"/>
+            <stop offset="50%" stop-color="#3a3a3d"/>
+            <stop offset="75%" stop-color="#c7c9cc"/>
+            <stop offset="100%" stop-color="#232326"/>
+          </linearGradient>
+          <radialGradient id="loaderPlateGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ff5252"/>
+            <stop offset="45%" stop-color="#e10600"/>
+            <stop offset="100%" stop-color="#3d0000"/>
+          </radialGradient>
+        </defs>
+        <rect x="70" y="52" width="60" height="16" rx="8" fill="url(#loaderBarGrad)"/>
+        <ellipse cx="46" cy="60" rx="14" ry="38" fill="url(#loaderPlateGrad)"/>
+        <ellipse cx="28" cy="60" rx="10" ry="28" fill="#1c1c1f"/>
+        <ellipse cx="154" cy="60" rx="14" ry="38" fill="url(#loaderPlateGrad)"/>
+        <ellipse cx="172" cy="60" rx="10" ry="28" fill="#1c1c1f"/>
+      </svg>
+    </div>
+
+    <!-- Loading text + progress dots -->
+    <p class="loader__text">
+      Loading<span class="loader__dots"><span>.</span><span>.</span><span>.</span></span>
+    </p>
+
+    <div class="loader__bar">
+      <div class="loader__bar-fill" id="loaderBarFill"></div>
+    </div>
+
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
